@@ -9,6 +9,7 @@
     <title>Divyanshu Kumar - AI Developer</title>
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="js/main.js" defer></script>
 
 </head>
@@ -31,10 +32,11 @@
         <div class="theme-switcher">
             <label for="theme-toggle" class="switch-label">
                 <!-- We will visually hide the checkbox but keep it for functionality and accessibility. -->
-                <input type="checkbox" id="theme-toggle" class="switch-checkbox">
+                <input type="checkbox" id="theme-toggle" class="switch-checkbox" aria-label="Toggle theme between light and dark">
                 <!-- This span will be styled with CSS to look like the track and thumb of a slider. -->
                 <span class="slider"></span>
             </label>
+            <span id="theme-status" class="visually-hidden" role="status" aria-live="polite"></span>
         </div>
     </header>
 
@@ -135,7 +137,7 @@
         <div class="container">
             <p>&copy; 2026 Divyanshu Kumar. All Rights Reserved.</p>
             <ul>
-                <li><a href="https://linkedin.com/in/divyanshu-kumar100" target="_blank" rel="noopener">Linkedin</a></li>
+                <li><a href="https://linkedin.com/in/divyanshu-kumar100" target="_blank" rel="noopener noreferrer" aria-label="Connect with me on LinkedIn"><i class="fab fa-linkedin"></i></a></li>
                 <li><a href="#" target="_blank">GitHub</a></li>
                 <li><a href="#" target="_blank">LeetCode</a></li>
                 <li><a href="#" target="_blank">Instagram</a></li>

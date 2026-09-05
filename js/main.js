@@ -47,10 +47,15 @@ const themeToggle = document.querySelector('#theme-toggle');
 // NEW: Select the root <html> element of the document.
 // We will add/remove the 'data-theme' attribute to this element to switch themes.
 const htmlElement = document.documentElement;
+function updateThemeToggleLabel(theme) {
+  const nextTheme = theme === 'dark' ? 'light' : 'dark';
+  themeToggle.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
+}
 
 const projectsContainer = document.querySelector('.projects-container');
 const contactForm = document.querySelector('#contact-form');
 const formStatus = document.querySelector('#form-status');
+const themeStatus = document.querySelector('#theme-status');
 /**
  * =======================================
  * RENDER PROJECTS FUNCTION
@@ -116,6 +121,8 @@ themeToggle.addEventListener('click', () => {
   //    This triggers the CSS rules you defined earlier for html[data-theme='dark'].
   htmlElement.setAttribute('data-theme', newTheme);
   localStorage.setItem('theme', newTheme);
+  updateThemeToggleLabel(newTheme);
+  themeStatus.textContent = `Theme switched to ${newTheme} mode.`;
 });
 
 // We use an Immediately Invoked Function Expression (IIFE) to run this code once on script load.
@@ -136,6 +143,7 @@ themeToggle.addEventListener('click', () => {
     }
     // No 'else' is needed because the checkbox is unchecked by default.
   }
+  updateThemeToggleLabel(savedTheme || 'light');
 })();
 
 // --- Mobile menu toggle ---

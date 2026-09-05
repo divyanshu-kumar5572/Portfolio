@@ -41,6 +41,19 @@
   /* A consistent border-radius for rounded corners on buttons, cards, and inputs. */
   --border-radius: 0.25rem;
 }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 html[data-theme='dark'] {
   /* =======================================
      COLOR PALETTE - DARK THEME
