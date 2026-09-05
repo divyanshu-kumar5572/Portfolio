@@ -899,6 +899,22 @@ footer ul li a:hover {
   .menu-toggle {
     display: flex;
   }
+  header nav.nav-open {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--surface-color);
+    box-shadow: 0 4px 8px var(--shadow-color);
+    padding: var(--spacing-unit) 0;
+  }
+
+  header nav.nav-open ul {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-unit);
+  }
 }
 @media (max-width: 480px) {
   /*
@@ -967,7 +983,7 @@ footer ul li a:hover {
     Increase the tappable area and spacing of footer social media links.
     This prevents users from accidentally tapping the wrong link.
   */
-s  footer ul {
+  footer ul {
     gap: calc(var(--spacing-unit) * 1.5); /* Increase the space between links */
   }
 
