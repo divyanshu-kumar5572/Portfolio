@@ -127,6 +127,12 @@ body {
     isolation: isolate;
 }
 
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-unit);
+}
+
 /*
   ========================================
   BASE STYLES
@@ -269,8 +275,7 @@ header nav ul li a:hover {
   cursor: pointer;
   padding: 0; /* Remove default padding */
   
-  /* Use flexbox to center the bars and manage their stacking */
-  display: flex;
+  /* The button becomes a flex container in the mobile media query below. */
   flex-direction: column;
   justify-content: space-around;
   width: 30px;
@@ -1020,7 +1025,7 @@ footer ul li a:hover {
     Let's also add some space between them.
   */
   header .container {
-    flex-direction: column;
+    flex-direction: row;
     gap: var(--spacing-unit);
   }
 
