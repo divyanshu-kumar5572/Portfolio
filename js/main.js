@@ -23,7 +23,7 @@ const projects = [
   {
     title: "E-commerce Website Concept",
     description: "A concept design and front-end implementation for an e-commerce platform. Focused on a clean UI, responsive product grids, and a streamlined checkout process using modern CSS techniques.",
-    imageUrl: "./images/ecommerce-project-preview.jpg", // Make sure to add this image to your 'images' folder!
+    imageUrl: "./images/project-placeholder-2.jpg", // Make sure to add this image to your 'images' folder!
     liveUrl: "#", // Use "#" if there's no live link yet
     codeUrl: "https://github.com/your-username/ecommerce-repo" // Replace with your repo link
   },
@@ -34,7 +34,7 @@ const projects = [
   {
     title: "Task Management App",
     description: "A client-side task management application built with vanilla JavaScript. Allows users to add, edit, delete, and mark tasks as complete, with all data saved to localStorage.",
-    imageUrl: "./images/task-app-preview.jpg", // Add this image to your 'images' folder
+    imageUrl: "./images/project-placeholder-3.jpg", // Add this image to your 'images' folder
     liveUrl: "#",
     codeUrl: "https://github.com/your-username/task-app-repo" // Replace with your repo link
   }

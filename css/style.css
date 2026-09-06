@@ -3,7 +3,7 @@
      COLOR PALETTE - LIGHT THEME
      ======================================== */
   /* A vibrant, accessible blue for primary interactive elements like links and buttons. */
-  --primary-color: #007bff;
+  --primary-color: #0054ad;
   /* A muted gray for secondary text or less important elements. */
   --secondary-color: #6c757d;
   /* A very light gray for the main page background, which is softer on the eyes than pure white. */
@@ -60,7 +60,7 @@ html[data-theme='dark'] {
      ======================================== */
   
   /* The primary color can often stay the same, or you might want a slightly less saturated version. We'll keep it for now. */
-  --primary-color: #007bff;
+  --primary-color: #47a0ff;
   
   /* For secondary elements, a lighter gray works well on a dark background. */
   --secondary-color: #adb5bd;
@@ -69,7 +69,7 @@ html[data-theme='dark'] {
   --background-color: #121212;
   
   /* The color for "surfaces" like cards and headers. This should be slightly lighter than the main background to create separation. */
-  --surface-color: #1e1e1e;
+  --surface-color: #0d0d0d;
   
   /* The main text color. We use a light, off-white for readability, avoiding pure white which can cause eye strain. */
   --text-color: #e9ecef;
