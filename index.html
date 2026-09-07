@@ -26,7 +26,6 @@
             </ul>
         </nav>
         <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-            <!-- These spans will be styled with CSS to create the three "bars" of the icon. -->
             <span class="bar"></span>
             <span class="bar"></span>
             <span class="bar"></span>
@@ -34,9 +33,7 @@
         <div class="header-actions">
             <div class="theme-switcher">
                 <label for="theme-toggle" class="switch-label">
-                    <!-- We will visually hide the checkbox but keep it for functionality and accessibility. -->
                     <input type="checkbox" id="theme-toggle" class="switch-checkbox" aria-label="Toggle theme between light and dark">
-                    <!-- This span will be styled with CSS to look like the track and thumb of a slider. -->
                     <span class="slider"></span>
                 </label>
                 <span id="theme-status" class="visually-hidden" role="status" aria-live="polite"></span>
@@ -104,7 +101,7 @@
         <div class="container">
             <h2>Contact Me</h2>
             <p>I'm always open to discussing new projects or opportunities. Feel free to reach out!</p>
-            <p class="contact-direct"><a href="mailto:divyanshukumar02082006@gmail.com">Email me directly</a> or <a href="output/pdf/DivyanshuResume.pdf" download>download my resume</a>.</p>
+            
             <form id="contact-form" action="https://formspree.io/f/xjyvozer" method="POST">
                 <label for="name">Name</label>
                 <input type="text" id="name" name="name" placeholder="Your Name" required>
@@ -126,14 +123,15 @@
         <div class="container">
             <p>&copy; 2026 Divyanshu Kumar. All Rights Reserved.</p>
             <ul>
-                <li><a href="https://linkedin.com/in/divyanshu-kumar100" target="_blank" rel="noopener noreferrer" aria-label="Connect with me on LinkedIn"><i class="fab fa-linkedin"></i></a></li>
-                <li><a href="#" target="_blank">GitHub</a></li>
-                <li><a href="#" target="_blank">Instagram</a></li>
+                <li><a href="https://linkedin.com/in/divyanshu-kumar100" target="_blank" rel="noopener noreferrer" aria-label="Connect with me on LinkedIn"><i class="fab fa-linkedin"></i>Linkedin</a></li>
+                <li><a href="https://github.com/divyanshu-kumar5572" target="_blank" rel="noopener noreferrer" aria-label="Connect with me on Github"><i class="fa-brands fa-github"></i>GitHub</a></li>
+                <li><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Join me on Discord"><i class="fa-brands fa-discord"></i>Discord</a></li>
+                <li><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Follow me on Instagram"><i class="fa-brands fa-instagram"></i>Instagram</a></li>
+                <li><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Subscribe my channel"><i class="fa-brands fa-youtube"></i>YouTube</a></li>
             </ul>
         </div>
     </footer>
 
-    <!-- Resume Download Confirmation Toast -->
     <div id="resume-toast" class="resume-toast" role="alert" aria-live="polite" aria-hidden="true">
         <div class="resume-toast__header">
             <div class="resume-toast__title-group">

@@ -1145,6 +1145,13 @@ footer ul li a:hover {
   /* Change the link color to our primary brand color on hover. */
   color: var(--primary-color);
 }
+
+footer ul li a .fa-linkedin { color: #0a66c2; }
+footer ul li a .fa-github { color: #181717; }
+footer ul li a .fa-google { color: #ea4335; }
+footer ul li a .fa-discord { color: #5865f2; }
+footer ul li a .fa-instagram { color: #e4405f; }
+footer ul li a .fa-youtube { color: #ff0000; }
 /*
   ========================================
   RESPONSIVE STYLES - MEDIA QUERIES
