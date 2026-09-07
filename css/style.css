@@ -18,6 +18,11 @@
   --border-color: #dee2e6;
   /* A subtle shadow color to give elements depth. */
   --shadow-color: rgba(0, 0, 0, 0.1);
+  --page-background:
+    radial-gradient(circle at 8% 8%, rgba(0, 84, 173, 0.10), transparent 28rem),
+    radial-gradient(circle at 92% 22%, rgba(75, 160, 255, 0.12), transparent 24rem),
+    #f8f9fa;
+  --hero-glow: rgba(0, 84, 173, 0.16);
 
   /* ========================================
      TYPOGRAPHY
@@ -82,6 +87,11 @@ html[data-theme='dark'] {
   
   /* Shadows are tricky on dark backgrounds. A common technique is to use a very light, almost invisible white shadow to simulate depth. */
   --shadow-color: rgba(255, 255, 255, 0.05);
+  --page-background:
+    radial-gradient(circle at 8% 8%, rgba(71, 160, 255, 0.16), transparent 28rem),
+    radial-gradient(circle at 92% 22%, rgba(122, 92, 255, 0.12), transparent 24rem),
+    #121212;
+  --hero-glow: rgba(71, 160, 255, 0.20);
 }
 /*
   ========================================
@@ -170,9 +180,9 @@ body {
     Set the main background color for the page. This light gray is less harsh
     on the eyes than pure white.
   */
-  background-color: var(--background-color);
+  background: var(--page-background);
 
-  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+  transition: background 0.3s ease-in-out, color 0.3s ease-in-out;
 }
 
 /*
@@ -391,6 +401,33 @@ header nav ul li a:hover {
 
   /* We add some padding for spacing on smaller screens where the height might be less. */
   padding: calc(var(--spacing-unit) * 2) 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+#hero::before,
+#hero::after {
+  position: absolute;
+  z-index: -1;
+  width: 24rem;
+  height: 24rem;
+  content: "";
+  background: radial-gradient(circle, var(--hero-glow), transparent 68%);
+  border-radius: 50%;
+  filter: blur(8px);
+  animation: hero-glow-drift 8s ease-in-out infinite alternate;
+}
+
+#hero::before {
+  top: -10rem;
+  right: -6rem;
+}
+
+#hero::after {
+  bottom: -12rem;
+  left: -8rem;
+  animation-delay: -4s;
 }
 
 #hero .container {
@@ -399,6 +436,29 @@ header nav ul li a:hover {
     itself, and text-align centers the content within it.
   */
   text-align: center;
+  animation: hero-content-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hero-content-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-glow-drift {
+  from {
+    transform: translate3d(-1rem, -0.5rem, 0) scale(0.95);
+  }
+
+  to {
+    transform: translate3d(1rem, 1rem, 0) scale(1.08);
+  }
 }
 
 #hero h1 {
@@ -1078,5 +1138,209 @@ footer ul li a:hover {
 
   footer ul li a {
     padding: 0.4rem; /* Add padding to create a larger tap target */
+  }
+}
+
+/* More projects card and full project browser */
+.more-projects-card {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem;
+  color: var(--primary-color);
+  font: inherit;
+  font-weight: var(--font-weight-bold);
+  background-color: var(--surface-color);
+  border: 1px dashed var(--primary-color);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.more-projects-card:hover,
+.more-projects-card:focus-visible {
+  background-color: var(--background-color);
+  transform: translateY(-3px);
+}
+
+.more-projects-card__icon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 2rem;
+  font-weight: var(--font-weight-normal);
+}
+
+.more-projects-card small {
+  color: var(--text-color-light);
+  font-weight: var(--font-weight-normal);
+}
+
+.modal-open {
+  overflow: hidden;
+}
+
+.projects-modal {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: none;
+  place-items: center;
+  padding: 2rem;
+}
+
+.projects-modal.is-open {
+  display: grid;
+}
+
+.projects-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.projects-modal__dialog {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(1100px, calc(100vw - 4rem));
+  height: min(78vh, 760px);
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: calc(var(--border-radius) * 2);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.projects-modal__header,
+.projects-carousel__controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.projects-modal__header h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.projects-modal__close {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-left: auto;
+  color: var(--text-color);
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.projects-carousel {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-color: var(--primary-color) transparent;
+}
+
+.modal-project-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  border-right: 1px solid var(--border-color);
+}
+
+.modal-project-scroll {
+  height: 100%;
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+
+.modal-project-scroll .project-image-container {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.modal-project-scroll .project-image {
+  max-height: 38vh;
+  object-fit: contain;
+}
+
+.modal-project-scroll .project-info {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.5rem 0 1rem;
+}
+
+.modal-project-scroll .project-links {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 0 1.5rem;
+}
+
+.projects-carousel__controls {
+  justify-content: space-between;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 0;
+}
+
+.carousel-button {
+  padding: 0.55rem 0.8rem;
+  color: var(--primary-color);
+  background: transparent;
+  border: 1px solid var(--primary-color);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font: inherit;
+  font-weight: var(--font-weight-bold);
+}
+
+@media (max-width: 480px) {
+  .projects-modal {
+    padding: 0.75rem;
+  }
+
+  .projects-modal__dialog {
+    width: calc(100vw - 1.5rem);
+    height: 88dvh;
+  }
+
+  .modal-project-scroll {
+    padding: 1rem;
+  }
+
+  .projects-modal__header,
+  .projects-carousel__controls {
+    padding: 0.75rem 1rem;
+  }
+
+  .projects-carousel__status {
+    font-size: 0.85rem;
+  }
+
+  .carousel-button {
+    padding: 0.5rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hero .container,
+  #hero::before,
+  #hero::after {
+    animation: none;
   }
 }

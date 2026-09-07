@@ -1,3 +1,13 @@
+// Always open a freshly loaded page at the top instead of restoring the
+// visitor's previous scroll position after a refresh.
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+window.addEventListener('load', () => {
+  window.scrollTo(0, 0);
+});
+
 /**
  * =======================================
  * PROJECT DATA
@@ -15,6 +25,8 @@ const projects = [
     description: "A responsive personal portfolio built from scratch using HTML, CSS, and vanilla JavaScript. Features a dynamic theme switcher and is populated by a JavaScript data structure.",
     // The path to the project's image. The path is relative to the index.html file.
     imageUrl: "images/project-placeholder-1.jpg",
+    stack: ["HTML", "CSS", "JavaScript"],
+    problemSolution: "Problem: present work and contact details in one clear place. Solution: a fast, responsive portfolio with accessible navigation and theme persistence.",
     // The URL to the live, deployed version of the project.
     liveUrl: "https://your-live-site.com", // Replace with your actual deployed URL when ready
     // The URL to the project's source code on a platform like GitHub.
@@ -24,6 +36,8 @@ const projects = [
     title: "E-commerce Website Concept",
     description: "A concept design and front-end implementation for an e-commerce platform. Focused on a clean UI, responsive product grids, and a streamlined checkout process using modern CSS techniques.",
     imageUrl: "./images/project-placeholder-2.jpg", // Make sure to add this image to your 'images' folder!
+    stack: ["HTML", "CSS Grid", "JavaScript"],
+    problemSolution: "Problem: make product discovery feel simple on smaller screens. Solution: a responsive storefront concept built around clear product grids and focused checkout flows.",
     liveUrl: "#", // Use "#" if there's no live link yet
     codeUrl: "https://github.com/your-username/ecommerce-repo" // Replace with your repo link
   },
@@ -35,6 +49,8 @@ const projects = [
     title: "Task Management App",
     description: "A client-side task management application built with vanilla JavaScript. Allows users to add, edit, delete, and mark tasks as complete, with all data saved to localStorage.",
     imageUrl: "./images/project-placeholder-3.jpg", // Add this image to your 'images' folder
+    stack: ["JavaScript", "LocalStorage", "HTML", "CSS"],
+    problemSolution: "Problem: keep everyday tasks organized without a complex setup. Solution: a browser-based task manager that saves tasks locally and supports completion tracking.",
     liveUrl: "#",
     codeUrl: "https://github.com/your-username/task-app-repo" // Replace with your repo link
   }
@@ -56,6 +72,78 @@ const projectsContainer = document.querySelector('.projects-container');
 const contactForm = document.querySelector('#contact-form');
 const formStatus = document.querySelector('#form-status');
 const themeStatus = document.querySelector('#theme-status');
+let previouslyFocusedElement;
+
+const projectCardMarkup = (project, modal = false) => `
+  <article class="${modal ? 'modal-project-slide' : 'project-card'}">
+    <div class="${modal ? 'modal-project-scroll' : ''}">
+      <div class="project-image-container">
+        <img src="${project.imageUrl}" alt="Screenshot of the ${project.title} project" class="project-image">
+      </div>
+      <div class="project-info">
+        <h3>${project.title}</h3>
+        <p>${project.description}</p>
+        <ul class="project-tech-stack" aria-label="Technology stack">${project.stack.map(technology => `<li>${technology}</li>`).join('')}</ul>
+        <p class="project-problem-solution">${project.problemSolution}</p>
+      </div>
+      <div class="project-links">
+        <a href="${project.liveUrl}" class="btn" target="_blank" rel="noopener noreferrer">Live Demo</a>
+        <a href="${project.codeUrl}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">View Code</a>
+      </div>
+    </div>
+  </article>
+`;
+
+const createProjectsModal = () => {
+  const modal = document.createElement('div');
+  modal.className = 'projects-modal';
+  modal.id = 'projects-modal';
+  modal.setAttribute('aria-hidden', 'true');
+  modal.innerHTML = `
+    <div class="projects-modal__backdrop" data-close-modal></div>
+    <section class="projects-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="projects-modal-title">
+      <div class="projects-modal__header">
+        <h2 id="projects-modal-title">All Projects</h2>
+        <button class="projects-modal__close" type="button" aria-label="Close all projects">&times;</button>
+      </div>
+      <div class="projects-carousel" aria-label="All projects. Scroll sideways or use the next and previous buttons.">
+        ${projects.map(project => projectCardMarkup(project, true)).join('')}
+      </div>
+      <div class="projects-carousel__controls">
+        <button type="button" class="carousel-button" data-carousel-previous aria-label="Previous project">&larr; Previous</button>
+        <span class="projects-carousel__status" aria-live="polite"></span>
+        <button type="button" class="carousel-button" data-carousel-next aria-label="Next project">Next &rarr;</button>
+      </div>
+    </section>
+  `;
+  document.body.append(modal);
+
+  const carousel = modal.querySelector('.projects-carousel');
+  const status = modal.querySelector('.projects-carousel__status');
+  const closeButton = modal.querySelector('.projects-modal__close');
+  const updateStatus = () => {
+    const index = Math.round(carousel.scrollLeft / carousel.clientWidth);
+    status.textContent = `Project ${index + 1} of ${projects.length}`;
+  };
+  const closeModal = () => {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    previouslyFocusedElement?.focus();
+  };
+
+  modal.querySelector('[data-close-modal]').addEventListener('click', closeModal);
+  closeButton.addEventListener('click', closeModal);
+  modal.querySelector('[data-carousel-previous]').addEventListener('click', () => {
+    carousel.scrollBy({ left: -carousel.clientWidth, behavior: 'smooth' });
+  });
+  modal.querySelector('[data-carousel-next]').addEventListener('click', () => {
+    carousel.scrollBy({ left: carousel.clientWidth, behavior: 'smooth' });
+  });
+  carousel.addEventListener('scroll', updateStatus, { passive: true });
+  updateStatus();
+  return { modal, closeModal, closeButton, carousel, updateStatus };
+};
 /**
  * =======================================
  * RENDER PROJECTS FUNCTION
@@ -63,55 +151,31 @@ const themeStatus = document.querySelector('#theme-status');
  * This function is responsible for rendering the project cards to the DOM.
  */
 const renderProjects = () => {
-  let allProjectsHTML = '';
+  const previewProjects = projects.slice(0, 3);
+  projectsContainer.innerHTML = `${previewProjects.map(project => projectCardMarkup(project)).join('')}
+    <button class="more-projects-card" type="button" aria-haspopup="dialog" aria-controls="projects-modal">
+      <span class="more-projects-card__icon" aria-hidden="true">+</span>
+      <span>More Projects</span>
+      <small>Browse all ${projects.length} projects</small>
+    </button>`;
 
-  // --- MODIFIED LOGIC ---
-
-  // 2. We iterate over the 'projects' array.
-  projects.forEach(project => {
-    // We create the HTML for a single card.
-    const projectCardHTML = `
-      <div class="project-card">
-        <div class="project-image-container">
-            <img 
-              src="${project.imageUrl}" 
-              alt="Screenshot of the ${project.title} project" 
-              class="project-image"
-            >
-        </div>
-        <div class="project-info">
-          <h3>${project.title}</h3>
-          <p>${project.description}</p>
-          <div class="project-links">
-            <a 
-              href="${project.liveUrl}" 
-              class="btn" 
-              target="_blank" 
-              rel="noopener noreferrer"
-            >
-              Live Demo
-            </a>
-            <a 
-              href="${project.codeUrl}" 
-              class="btn btn-secondary" 
-              target="_blank" 
-              rel="noopener noreferrer"
-            >
-              View Code
-            </a>
-          </div>
-        </div>
-      </div>
-    `;
-    
-    // 3. Instead of logging, we append the card's HTML to our 'allProjectsHTML' string.
-    allProjectsHTML += projectCardHTML;
+  const modalControls = createProjectsModal();
+  const moreProjectsButton = projectsContainer.querySelector('.more-projects-card');
+  moreProjectsButton.addEventListener('click', () => {
+    previouslyFocusedElement = moreProjectsButton;
+    modalControls.modal.classList.add('is-open');
+    modalControls.modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    modalControls.carousel.scrollTo({ left: 0 });
+    modalControls.updateStatus();
+    modalControls.closeButton.focus();
   });
-
-  // 4. After the loop has finished, we perform ONE update to the DOM.
-  // This is far more efficient than updating the DOM in every loop iteration.
-  projectsContainer.innerHTML = allProjectsHTML;
-}; 
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && modalControls.modal.classList.contains('is-open')) {
+      modalControls.closeModal();
+    }
+  });
+};
 
 themeToggle.addEventListener('click', () => {
   const newTheme = themeToggle.checked ? 'dark' : 'light';

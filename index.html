@@ -21,6 +21,7 @@
                 <li><a href="#hero">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
@@ -48,7 +49,9 @@
             <h1>Divyanshu Kumar</h1>
             <p class="hero-subtitle">AI/ML Developer Enthusiast</p>
             <p>I design and build beautiful, responsive, and user-friendly websites, applications and AI tools.</p>
-
+            <div class="hero-actions" aria-label="Quick actions">
+                <a class="action-button action-button--secondary" href="output/pdf/DivyanshuResume.pdf" download>Download Resume</a>
+            </div>
         </div>
     </section>
 
@@ -66,7 +69,12 @@
                     <p>I specialize in back-end development & AI development. I love bringing ideas to life in the browser and am always eager to learn new technologies and frameworks to enhance my skills. When I'm not coding, you can find me exploring the outdoors, reading a good book, or working on personal projects that challenge me to think outside the box.
                     </p>
                 </div>
-            </div>    
+            </div>
+            <div class="about-details">
+                <article><h3>Education</h3><p><strong>B.Tech in Computer Science</strong> - Example Institute of Technology, Bengaluru. Expected graduation: 2027.</p></article>
+                <article><h3>Current Focus</h3><p>Building practical AI-assisted products, strengthening data structures and algorithms, and learning to ship reliable web APIs.</p></article>
+                <article><h3>Collaboration</h3><p>Example experience: hackathons, coding contests, and team sprints where ideas become small working products.</p></article>
+            </div>
         </div>
     </section>
 
@@ -77,10 +85,23 @@
         </div>
     </section>
 
+    <section id="skills">
+        <div class="container">
+            <h2>Skills &amp; Technical Stack</h2>
+            <div class="skills-grid">
+                <article class="skill-group"><h3>Languages</h3><ul class="skill-tags"><li>Python</li><li>Java</li><li>C++</li><li>JavaScript</li><li>SQL</li></ul></article>
+                <article class="skill-group"><h3>Frameworks &amp; Libraries</h3><ul class="skill-tags"><li>React</li><li>Node.js</li><li>PyTorch</li><li>Scikit-learn</li><li>Tailwind CSS</li></ul></article>
+                <article class="skill-group"><h3>Tools &amp; Platforms</h3><ul class="skill-tags"><li>Git</li><li>GitHub</li><li>Docker</li><li>Linux</li><li>Postman</li></ul></article>
+                <article class="skill-group"><h3>Core Domains</h3><ul class="skill-tags"><li>Data Structures &amp; Algorithms</li><li>Machine Learning</li><li>Web Development</li><li>REST APIs</li></ul></article>
+            </div>
+        </div>
+    </section>
+
     <section id="contact">
         <div class="container">
             <h2>Contact Me</h2>
             <p>I'm always open to discussing new projects or opportunities. Feel free to reach out!</p>
+            <p class="contact-direct"><a href="mailto:divyanshukumar02082006@gmail.com">Email me directly</a> or <a href="output/pdf/DivyanshuResume.pdf" download>download my resume</a>.</p>
             <form id="contact-form" action="https://formspree.io/f/xjyvozer" method="POST">
                 <label for="name">Name</label>
                 <input type="text" id="name" name="name" placeholder="Your Name" required>
