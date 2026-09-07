@@ -230,6 +230,7 @@ nav.querySelectorAll('a').forEach(link => {
 document.addEventListener('DOMContentLoaded', () => {
   // When the DOM is ready, we call our function to render the projects.
   renderProjects();
+  initResumeDownload();
   if (contactForm) {
     contactForm.addEventListener('submit', (event) => {
       // 1. Prevent the default form submission behavior (the page redirect).
@@ -286,3 +287,74 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// --- Resume Download and Confirmation Notification ---
+const initResumeDownload = () => {
+  const resumeBtn = document.querySelector('#resume-download-btn');
+  const resumeToast = document.querySelector('#resume-toast');
+  const resumeToastClose = document.querySelector('#resume-toast-close');
+  const resumeToastDismiss = document.querySelector('#resume-toast-dismiss');
+  const resumeToastOpen = document.querySelector('#resume-toast-open');
+  let toastTimer = null;
+
+  const showToast = () => {
+    if (!resumeToast) return;
+    resumeToast.classList.add('show');
+    resumeToast.setAttribute('aria-hidden', 'false');
+
+    if (toastTimer) {
+      clearTimeout(toastTimer);
+    }
+    // Auto dismiss after 10 seconds if not interacted with
+    toastTimer = setTimeout(() => {
+      hideToast();
+    }, 10000);
+  };
+
+  const hideToast = () => {
+    if (!resumeToast) return;
+    resumeToast.classList.remove('show');
+    resumeToast.setAttribute('aria-hidden', 'true');
+    if (toastTimer) {
+      clearTimeout(toastTimer);
+      toastTimer = null;
+    }
+  };
+
+  if (resumeBtn) {
+    resumeBtn.addEventListener('click', () => {
+      // 1. Programmatically trigger download of the resume
+      const downloadLink = document.createElement('a');
+      downloadLink.href = 'output/pdf/DivyanshuResume.pdf';
+      downloadLink.download = 'DivyanshuResume.pdf';
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+
+      // 2. Display confirmation toast message
+      showToast();
+    });
+  }
+
+  if (resumeToastClose) {
+    resumeToastClose.addEventListener('click', hideToast);
+  }
+
+  if (resumeToastDismiss) {
+    resumeToastDismiss.addEventListener('click', hideToast);
+  }
+
+  if (resumeToastOpen) {
+    resumeToastOpen.addEventListener('click', () => {
+      // Allow user to open in new tab and hide toast after a slight moment
+      setTimeout(hideToast, 400);
+    });
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && resumeToast && resumeToast.classList.contains('show')) {
+      hideToast();
+    }
+  });
+};
+

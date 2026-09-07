@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Divyanshu Kumar — AI/ML developer building web apps and AI tools. View my projects and get in touch.">
-    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="icon" type="image/png" sizes="203x149" href="./images/favicon.png?v=2">
     <title>Divyanshu Kumar - AI Developer</title>
 
     <link rel="stylesheet" href="css/style.css">
@@ -31,14 +31,20 @@
             <span class="bar"></span>
             <span class="bar"></span>
         </button>
-        <div class="theme-switcher">
-            <label for="theme-toggle" class="switch-label">
-                <!-- We will visually hide the checkbox but keep it for functionality and accessibility. -->
-                <input type="checkbox" id="theme-toggle" class="switch-checkbox" aria-label="Toggle theme between light and dark">
-                <!-- This span will be styled with CSS to look like the track and thumb of a slider. -->
-                <span class="slider"></span>
-            </label>
-            <span id="theme-status" class="visually-hidden" role="status" aria-live="polite"></span>
+        <div class="header-actions">
+            <div class="theme-switcher">
+                <label for="theme-toggle" class="switch-label">
+                    <!-- We will visually hide the checkbox but keep it for functionality and accessibility. -->
+                    <input type="checkbox" id="theme-toggle" class="switch-checkbox" aria-label="Toggle theme between light and dark">
+                    <!-- This span will be styled with CSS to look like the track and thumb of a slider. -->
+                    <span class="slider"></span>
+                </label>
+                <span id="theme-status" class="visually-hidden" role="status" aria-live="polite"></span>
+            </div>
+            <button id="resume-download-btn" class="resume-btn" type="button">
+                <i class="fas fa-file-arrow-down" aria-hidden="true"></i>
+                <span>Download Resume</span>
+            </button>
         </div>
         </div>
     </header>
@@ -49,9 +55,6 @@
             <h1>Divyanshu Kumar</h1>
             <p class="hero-subtitle">AI/ML Developer Enthusiast</p>
             <p>I design and build beautiful, responsive, and user-friendly websites, applications and AI tools.</p>
-            <div class="hero-actions" aria-label="Quick actions">
-                <a class="action-button action-button--secondary" href="output/pdf/DivyanshuResume.pdf" download>Download Resume</a>
-            </div>
         </div>
     </section>
 
@@ -129,6 +132,24 @@
             </ul>
         </div>
     </footer>
+
+    <!-- Resume Download Confirmation Toast -->
+    <div id="resume-toast" class="resume-toast" role="alert" aria-live="polite" aria-hidden="true">
+        <div class="resume-toast__header">
+            <div class="resume-toast__title-group">
+                <i class="fas fa-circle-check resume-toast__icon" aria-hidden="true"></i>
+                <strong class="resume-toast__title">Resume Downloaded</strong>
+            </div>
+            <button type="button" class="resume-toast__dismiss" id="resume-toast-dismiss" aria-label="Close notification">&times;</button>
+        </div>
+        <p class="resume-toast__message">Your resume has been downloaded successfully.</p>
+        <div class="resume-toast__actions">
+            <a href="output/pdf/DivyanshuResume.pdf" target="_blank" rel="noopener noreferrer" class="toast-btn toast-btn--open" id="resume-toast-open">
+                <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Open
+            </a>
+            <button type="button" class="toast-btn toast-btn--close" id="resume-toast-close">Close</button>
+        </div>
+    </div>
 
 </body>
 </html>

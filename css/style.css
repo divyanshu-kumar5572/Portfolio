@@ -376,6 +376,173 @@ header nav ul li a:hover {
 }
 /*
   ========================================
+  HEADER ACTIONS & RESUME BUTTON
+  ========================================
+*/
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.resume-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.95rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--surface-color);
+  background-color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 2px 4px var(--shadow-color);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.resume-btn:hover {
+  filter: brightness(108%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px var(--shadow-color);
+}
+
+.resume-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px var(--shadow-color);
+}
+
+.resume-btn:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/*
+  ========================================
+  RESUME DOWNLOAD CONFIRMATION TOAST
+  ========================================
+*/
+
+.resume-toast {
+  position: fixed;
+  top: 4.75rem;
+  right: 1.5rem;
+  z-index: 1100;
+  width: min(380px, calc(100vw - 2rem));
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: calc(var(--border-radius) * 2);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  padding: 1.15rem 1.25rem;
+  opacity: 0;
+  transform: translateY(-12px) scale(0.97);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.resume-toast.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.resume-toast__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.resume-toast__title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.resume-toast__icon {
+  color: #22c55e;
+  font-size: 1.15rem;
+}
+
+.resume-toast__title {
+  font-size: 1rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-color);
+}
+
+.resume-toast__dismiss {
+  background: transparent;
+  border: none;
+  color: var(--secondary-color);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.25rem;
+  border-radius: var(--border-radius);
+  transition: color 0.2s ease;
+}
+
+.resume-toast__dismiss:hover {
+  color: var(--text-color);
+}
+
+.resume-toast__message {
+  font-size: 0.9rem;
+  color: var(--text-color-light);
+  margin-bottom: 0.9rem;
+  line-height: 1.4;
+}
+
+.resume-toast__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.toast-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: var(--font-weight-bold);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.toast-btn--open {
+  background-color: var(--primary-color);
+  color: var(--surface-color);
+  border: 1px solid var(--primary-color);
+}
+
+.toast-btn--open:hover {
+  filter: brightness(110%);
+}
+
+.toast-btn--close {
+  background-color: transparent;
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+}
+
+.toast-btn--close:hover {
+  background-color: var(--background-color);
+  border-color: var(--secondary-color);
+}
+
+/*
+  ========================================
   HERO SECTION
   ========================================
   Styles for the main introductory "hero" block of the page.
@@ -1087,6 +1254,24 @@ footer ul li a:hover {
   header .container {
     flex-direction: row;
     gap: var(--spacing-unit);
+  }
+
+  .header-actions {
+    gap: 0.65rem;
+  }
+
+  .resume-btn {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.8rem;
+    gap: 0.35rem;
+  }
+
+  .resume-toast {
+    top: 4.25rem;
+    right: 0.75rem;
+    left: 0.75rem;
+    width: auto;
+    padding: 1rem;
   }
 
   /* === Typography Adjustments === */
