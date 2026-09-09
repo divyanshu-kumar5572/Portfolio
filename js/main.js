@@ -59,9 +59,9 @@ const projectCardMarkup = (project, modal = false) => `
       </div>
       <div class="project-info">
         <h3>${project.title}</h3>
-        <p>${project.description}</p>
+        <p class="project-description">${project.description}</p>
         <ul class="project-tech-stack" aria-label="Technology stack">${project.stack.map(technology => `<li>${technology}</li>`).join('')}</ul>
-        <p class="project-problem-solution">${project.problemSolution}</p>
+        ${modal ? `<p class="project-problem-solution">${project.problemSolution}</p>` : ''}
       </div>
       <div class="project-links">
         <a href="${project.liveUrl}" class="btn" target="_blank" rel="noopener noreferrer">Live Demo</a>
@@ -100,6 +100,11 @@ const createProjectsModal = () => {
     const index = Math.round(carousel.scrollLeft / carousel.clientWidth);
     status.textContent = `Project ${index + 1} of ${projects.length}`;
   };
+  const scrollToProject = (direction) => {
+    const currentIndex = Math.round(carousel.scrollLeft / carousel.clientWidth);
+    const nextIndex = Math.max(0, Math.min(projects.length - 1, currentIndex + direction));
+    carousel.scrollTo({ left: nextIndex * carousel.clientWidth, behavior: 'smooth' });
+  };
   const closeModal = () => {
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
@@ -109,10 +114,10 @@ const createProjectsModal = () => {
   modal.querySelector('[data-close-modal]').addEventListener('click', closeModal);
   closeButton.addEventListener('click', closeModal);
   modal.querySelector('[data-carousel-previous]').addEventListener('click', () => {
-    carousel.scrollBy({ left: -carousel.clientWidth, behavior: 'smooth' });
+    scrollToProject(-1);
   });
   modal.querySelector('[data-carousel-next]').addEventListener('click', () => {
-    carousel.scrollBy({ left: carousel.clientWidth, behavior: 'smooth' });
+    scrollToProject(1);
   });
   carousel.addEventListener('scroll', updateStatus, { passive: true });
   updateStatus();
