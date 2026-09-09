@@ -129,7 +129,7 @@ const renderProjects = () => {
   projectsContainer.innerHTML = `${previewProjects.map(project => projectCardMarkup(project)).join('')}
     <button class="more-projects-card" type="button" aria-haspopup="dialog" aria-controls="projects-modal">
       <span class="more-projects-card__icon" aria-hidden="true">+</span>
-      <span>More Projects</span>
+      <span>View All</span>
       <small>Browse all ${projects.length} projects</small>
     </button>`;
   const modalControls = createProjectsModal();
