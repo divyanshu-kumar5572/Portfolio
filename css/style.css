@@ -2,24 +2,29 @@
   /* ========================================
      COLOR PALETTE - LIGHT THEME
      ======================================== */
-  --primary-color: #0054ad;
-  --secondary-color: #6c757d;
-  --background-color: #f8f9fa;
-  --surface-color: #ffffff;
-  --text-color: #212529;
-  --text-color-light: #282b30;
-  --border-color: #dee2e6;
-  --shadow-color: rgba(0, 0, 0, 0.1);
+  --primary-color: #c87555;
+  --secondary-color: #8a6a58;
+  --background-color: #f4ecdf;
+  --surface-color: #fffaf1;
+  --text-color: #292522;
+  --text-color-light: #685b52;
+  --border-color: #d9c9b7;
+  --shadow-color: rgba(77, 54, 40, 0.16);
   --page-background:
-    radial-gradient(circle at 8% 8%, rgba(0, 84, 173, 0.10), transparent 28rem),
-    radial-gradient(circle at 92% 22%, rgba(75, 160, 255, 0.12), transparent 24rem),
-    #f8f9fa;
-  --hero-glow: rgba(0, 84, 173, 0.16);
+    linear-gradient(rgba(177, 143, 111, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(177, 143, 111, 0.12) 1px, transparent 1px),
+    #f8f1e7;
+  --hero-glow: rgba(200, 117, 85, 0.12);
+  --header-scrolled-background: rgba(255, 250, 241, 0.9);
+  --page-background-image: url('../images/workspace-bg-light.jpg');
   /* ========================================
      TYPOGRAPHY
      ======================================== */
-  --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-size-base: 1rem --line-height-base: 1.5;
+  --font-family-base: "Instrument Sans", sans-serif;
+  --font-family-display: "Instrument Serif", serif;
+  --font-family-signature: "Allura", cursive;
+  --font-size-base: 1rem;
+  --line-height-base: 1.5;
   --font-weight-normal: 400;
   --font-weight-bold: 700;
   /* ========================================
@@ -27,9 +32,9 @@
      ======================================== */
   --spacing-unit: 1rem;
   --container-width: 1140px;
-  --border-radius: 0.25rem;
-  --card-radius: 0.75rem;
-  --button-radius: 0.45rem;
+  --border-radius: 0.3rem;
+  --card-radius: 0.5rem;
+  --button-radius: 0.35rem;
   --card-shadow: 0 10px 24px var(--shadow-color);
   --card-shadow-hover: 0 16px 32px var(--shadow-color);
 }
@@ -50,19 +55,21 @@ html[data-theme='dark'] {
   /* =======================================
      COLOR PALETTE - DARK THEME
      ======================================== */
-  --primary-color: #47a0ff;
-  --secondary-color: #adb5bd;
-  --background-color: #121212;
-  --surface-color: #0d0d0d;
-  --text-color: #e9ecef;
-  --text-color-light: #ced4da;
-  --border-color: #343a40;
-  --shadow-color: rgba(255, 255, 255, 0.05);
+  --primary-color: #e09670;
+  --secondary-color: #c4a58c;
+  --background-color: #29231f;
+  --surface-color: #342b26;
+  --text-color: #f8efe4;
+  --text-color-light: #d8c7b7;
+  --border-color: #5b473b;
+  --shadow-color: rgba(0, 0, 0, 0.28);
   --page-background:
-    radial-gradient(circle at 8% 8%, rgba(71, 160, 255, 0.16), transparent 28rem),
-    radial-gradient(circle at 92% 22%, rgba(122, 92, 255, 0.12), transparent 24rem),
-    #121212;
-  --hero-glow: rgba(71, 160, 255, 0.20);
+    linear-gradient(rgba(216, 178, 143, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(216, 178, 143, 0.08) 1px, transparent 1px),
+    #29231f;
+  --hero-glow: rgba(224, 150, 112, 0.15);
+  --header-scrolled-background: rgba(52, 43, 38, 0.9);
+  --page-background-image: url('../images/workspace-bg-dark.jpg');
 }
 
 /*
@@ -83,9 +90,20 @@ html[data-theme='dark'] {
   padding: 0;
 }
 
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
 html,
 body {
   height: 100%;
+}
+
+body {
+  padding-top: 4.75rem;
 }
 
 #root,
@@ -112,7 +130,29 @@ body {
   line-height: var(--line-height-base);
   color: var(--text-color);
   background: var(--page-background);
+  background-size: 24px 24px;
   transition: background 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  background-image: var(--page-background-image);
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  transition: background-image 0.4s ease-in-out;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-family-display);
+  font-style: italic;
+  font-weight: 400;
 }
 
 /*
@@ -126,19 +166,42 @@ header {
   background-color: var(--surface-color);
   box-shadow: 0 2px 4px var(--shadow-color);
   padding: var(--spacing-unit) 0;
-  position: sticky;
+  position: fixed;
   top: 0;
+  right: 0;
+  left: 0;
   z-index: 100;
   transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
 }
 
+header.is-scrolled {
+  background-color: var(--header-scrolled-background);
+  box-shadow: 0 3px 12px var(--shadow-color);
+  backdrop-filter: blur(8px);
+}
+
 header .container {
   display: flex;
+  position: relative;
   justify-content: space-between;
   align-items: center;
   max-width: var(--container-width);
   margin: 0 auto;
   padding: 0 var(--spacing-unit);
+}
+
+.site-brand {
+  color: var(--text-color);
+  font-size: 1.15rem;
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+header nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 header nav ul {
@@ -295,26 +358,26 @@ header nav ul li a:hover {
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: var(--font-weight-bold);
-  color: var(--surface-color);
+  color: #fffaf1;
   background-color: var(--primary-color);
   border: 1px solid var(--primary-color);
   border-radius: var(--button-radius);
   cursor: pointer;
   text-decoration: none;
-  box-shadow: 0 2px 4px var(--shadow-color);
+  box-shadow: 2px 3px 0 rgba(77, 54, 40, 0.28);
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
   white-space: nowrap;
 }
 
 .resume-btn:hover {
-  filter: brightness(108%);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px var(--shadow-color);
+  background-color: #b76448;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 4px 0 rgba(77, 54, 40, 0.28);
 }
 
 .resume-btn:active {
-  transform: translateY(0);
-  box-shadow: 0 1px 2px var(--shadow-color);
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 rgba(77, 54, 40, 0.28);
 }
 
 .resume-btn:focus-visible {
@@ -422,23 +485,26 @@ header nav ul li a:hover {
 
 .toast-btn--open {
   background-color: var(--primary-color);
-  color: var(--surface-color);
-  border: 1px solid var(--primary-color);
+  color: #fffaf1;
+  border: 1.5px solid #5c4033;
+  box-shadow: 2px 3px 0 rgba(77, 54, 40, 0.22);
 }
 
 .toast-btn--open:hover {
-  filter: brightness(110%);
+  background-color: #b76448;
+  transform: translate(-1px, -1px);
 }
 
 .toast-btn--close {
-  background-color: transparent;
+  background-color: #e7c875;
   color: var(--text-color);
-  border: 1px solid var(--border-color);
+  border: 1.5px solid #5c4033;
+  box-shadow: 2px 3px 0 rgba(77, 54, 40, 0.18);
 }
 
 .toast-btn--close:hover {
-  background-color: var(--background-color);
-  border-color: var(--secondary-color);
+  background-color: #d9b65d;
+  border-color: #5c4033;
 }
 
 /*
@@ -509,9 +575,12 @@ header nav ul li a:hover {
   }
 }
 
-#hero h1 {
-  font-size: 3.5rem;
-  font-weight: var(--font-weight-bold);
+.name {
+  font-family: var(--font-family-signature);
+  font-size: 90px;
+  font-style: normal;
+  font-weight: 400;
+  text-align: center;
   margin-bottom: var(--spacing-unit);
 }
 
@@ -614,15 +683,15 @@ header nav ul li a:hover {
 }
 
 .skill-group:nth-child(2)::before {
-  background: #7b61ff;
+  background: #d9b65d;
 }
 
 .skill-group:nth-child(3)::before {
-  background: #e07a45;
+  background: #8f6b54;
 }
 
 .skill-group:nth-child(4)::before {
-  background: #2a9d8f;
+  background: #a95d47;
 }
 
 .skill-group:hover {
@@ -758,27 +827,28 @@ header nav ul li a:hover {
   padding: 0.5rem 1rem;
   text-decoration: none;
   font-weight: var(--font-weight-bold);
-  border: 1px solid var(--primary-color);
+  border: 1.5px solid #5c4033;
   border-radius: var(--button-radius);
   background-color: var(--primary-color);
-  color: var(--surface-color);
-  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+  color: #fffaf1;
+  box-shadow: 2px 3px 0 rgba(77, 54, 40, 0.22);
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .project-links a:hover {
-  filter: brightness(90%);
+  background-color: #b76448;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 4px 0 rgba(77, 54, 40, 0.22);
 }
 
 .project-links a:last-child {
-  background-color: transparent;
-  color: var(--primary-color);
-  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out, border-color 0.3s ease-in-out;
+  background-color: #e7c875;
+  color: #3c3028;
 }
 
 .project-links a:last-child:hover {
-  background-color: var(--primary-color);
-  color: var(--surface-color);
-  filter: none;
+  background-color: #d9b65d;
+  color: #3c3028;
 }
 
 /*
@@ -851,11 +921,11 @@ header nav ul li a:hover {
   width: 100%;
   padding: var(--spacing-unit);
   border: none;
-  border: 1px solid var(--primary-color);
+  border: 1.5px solid #5c4033;
   border-radius: var(--button-radius);
-  box-shadow: 0 4px 10px var(--shadow-color);
+  box-shadow: 2px 3px 0 rgba(77, 54, 40, 0.24);
   background-color: var(--primary-color);
-  color: var(--surface-color);
+  color: #fffaf1;
   font-size: 1.1rem;
   font-weight: var(--font-weight-bold);
   cursor: pointer;
@@ -863,9 +933,9 @@ header nav ul li a:hover {
 }
 
 #contact button[type="submit"]:hover {
-  filter: brightness(90%);
+  background-color: #b76448;
   box-shadow: 0 7px 16px var(--shadow-color);
-  transform: translateY(-2px);
+  transform: translate(-1px, -1px);
 }
 
 #contact button[type="submit"]:active {
@@ -991,8 +1061,8 @@ footer ul li a .fa-youtube {
   nature of the CSS cascade.
 */
 @media (max-width: 768px) {
-  #hero h1 {
-    font-size: 2.8rem;
+  .name {
+    font-size: 4.5rem;
   }
 
   #hero .hero-subtitle {
@@ -1019,6 +1089,8 @@ footer ul li a .fa-youtube {
 
   header nav {
     display: none;
+    position: static;
+    transform: none;
   }
 
   .menu-toggle {
@@ -1075,8 +1147,8 @@ footer ul li a .fa-youtube {
     padding: 1rem;
   }
 
-  #hero h1 {
-    font-size: 2.2rem;
+  .name {
+    font-size: 3.5rem;
   }
 
   #hero .hero-subtitle {

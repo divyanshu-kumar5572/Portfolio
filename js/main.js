@@ -4,6 +4,12 @@ if ('scrollRestoration' in history) {
 window.addEventListener('load', () => {
   window.scrollTo(0, 0);
 });
+const siteHeader = document.querySelector('header');
+const updateHeaderOnScroll = () => {
+  siteHeader?.classList.toggle('is-scrolled', window.scrollY > 8);
+};
+window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
+updateHeaderOnScroll();
 /**
  * =======================================
  * PROJECT DATA
@@ -123,7 +129,9 @@ const createProjectsModal = () => {
   updateStatus();
   return { modal, closeModal, closeButton, carousel, updateStatus };
 };
-/**
+/**.
+ * 
+ * 
  * =======================================
  * RENDER PROJECTS FUNCTION
  * =======================================
