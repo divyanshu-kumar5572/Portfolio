@@ -11,8 +11,9 @@
   --border-color: #d9c9b7;
   --shadow-color: rgba(77, 54, 40, 0.16);
   --page-background:
-    radial-gradient(circle at 1px 1px, rgba(177, 143, 111, 0.2) 1px, transparent 1.5px),
-    #f8f1e7;
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.82), transparent 34%),
+    radial-gradient(circle at 82% 72%, rgba(210, 190, 160, 0.16), transparent 42%),
+    #f7f3e8;
   --hero-glow: rgba(200, 117, 85, 0.12);
   --header-scrolled-background: rgba(255, 250, 241, 0.9);
   --page-background-image: none;
@@ -63,7 +64,8 @@ html[data-theme='dark'] {
   --border-color: #5b473b;
   --shadow-color: rgba(0, 0, 0, 0.28);
   --page-background:
-    radial-gradient(circle at 1px 1px, rgba(216, 178, 143, 0.14) 1px, transparent 1.5px),
+    radial-gradient(circle at 18% 12%, rgba(255, 239, 219, 0.12), transparent 34%),
+    radial-gradient(circle at 82% 72%, rgba(183, 142, 111, 0.12), transparent 42%),
     #29231f;
   --hero-glow: rgba(224, 150, 112, 0.15);
   --header-scrolled-background: rgba(52, 43, 38, 0.9);
@@ -128,7 +130,7 @@ body {
   line-height: var(--line-height-base);
   color: var(--text-color);
   background: var(--page-background);
-  background-size: 24px 24px;
+  background-size: auto;
   transition: background 0.3s ease-in-out, color 0.3s ease-in-out;
 }
 
@@ -137,12 +139,14 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -10;
-  background-image: var(--page-background-image);
-  background-position: center top;
-  background-size: cover;
-  background-repeat: no-repeat;
+  background-image:
+    linear-gradient(rgba(150, 120, 90, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 120, 90, 0.075) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
   pointer-events: none;
-  transition: background-image 0.4s ease-in-out;
+  transition: opacity 0.4s ease-in-out;
 }
 
 body::after {
@@ -1415,4 +1419,107 @@ footer ul li a .fa-youtube {
   #hero::after {
     animation: none;
   }
+}
+
+.background-art {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.paper-wave {
+  position: absolute;
+  width: 44rem;
+  height: 18rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(220, 205, 180, 0.14), rgba(255, 255, 255, 0.46));
+  filter: blur(18px);
+  opacity: 0.7;
+}
+
+.wave-one {
+  top: -8rem;
+  left: -10rem;
+  transform: rotate(-12deg);
+}
+
+.wave-two {
+  top: 28%;
+  right: -14rem;
+  transform: rotate(18deg);
+}
+
+.wave-three {
+  bottom: -10rem;
+  left: 25%;
+  transform: rotate(-8deg);
+}
+
+.circuit {
+  position: absolute;
+  width: min(26rem, 42vw);
+  height: auto;
+  opacity: 0.55;
+}
+
+.circuit-right {
+  right: -1.25rem;
+  bottom: 4rem;
+}
+
+.circuit-left {
+  top: 7rem;
+  left: -1.25rem;
+  transform: scaleX(-1);
+}
+
+.sketch-line,
+.sketch-dot {
+  position: absolute;
+  border-color: #9a7565;
+  opacity: 0.45;
+}
+
+.sketch-line {
+  width: 5rem;
+  border-top: 1px solid #9a7565;
+  transform: rotate(-2deg);
+}
+
+.sketch-dot {
+  width: 5px;
+  height: 5px;
+  border: 1px solid #9a7565;
+  border-radius: 50%;
+}
+
+.sketch-line-one {
+  top: 22%;
+  left: 11%;
+}
+
+.sketch-line-two {
+  right: 13%;
+  bottom: 19%;
+  transform: rotate(5deg);
+}
+
+.sketch-dot-one {
+  top: 18%;
+  right: 16%;
+}
+
+.sketch-dot-two {
+  bottom: 13%;
+  left: 15%;
+}
+
+html[data-theme='dark'] body::before {
+  opacity: 0.65;
+}
+
+html[data-theme='dark'] .paper-wave {
+  background: linear-gradient(135deg, rgba(255, 239, 219, 0.1), rgba(183, 142, 111, 0.08), rgba(255, 255, 255, 0.08));
 }
