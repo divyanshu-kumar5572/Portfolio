@@ -11,12 +11,11 @@
   --border-color: #d9c9b7;
   --shadow-color: rgba(77, 54, 40, 0.16);
   --page-background:
-    linear-gradient(rgba(177, 143, 111, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(177, 143, 111, 0.12) 1px, transparent 1px),
+    radial-gradient(circle at 1px 1px, rgba(177, 143, 111, 0.2) 1px, transparent 1.5px),
     #f8f1e7;
   --hero-glow: rgba(200, 117, 85, 0.12);
   --header-scrolled-background: rgba(255, 250, 241, 0.9);
-  --page-background-image: url('../images/workspace-bg-light.jpg');
+  --page-background-image: none;
   /* ========================================
      TYPOGRAPHY
      ======================================== */
@@ -64,12 +63,11 @@ html[data-theme='dark'] {
   --border-color: #5b473b;
   --shadow-color: rgba(0, 0, 0, 0.28);
   --page-background:
-    linear-gradient(rgba(216, 178, 143, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(216, 178, 143, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 1px 1px, rgba(216, 178, 143, 0.14) 1px, transparent 1.5px),
     #29231f;
   --hero-glow: rgba(224, 150, 112, 0.15);
   --header-scrolled-background: rgba(52, 43, 38, 0.9);
-  --page-background-image: url('../images/workspace-bg-dark.jpg');
+  --page-background-image: none;
 }
 
 /*
@@ -145,6 +143,23 @@ body::before {
   background-repeat: no-repeat;
   pointer-events: none;
   transition: background-image 0.4s ease-in-out;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at var(--cursor-x, 50%) var(--cursor-y, 20%), var(--hero-glow), transparent 24rem);
+  opacity: 0.9;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    opacity: 0.55;
+  }
 }
 
 h1,

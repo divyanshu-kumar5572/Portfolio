@@ -10,6 +10,34 @@ const updateHeaderOnScroll = () => {
 };
 window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
 updateHeaderOnScroll();
+
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && !window.matchMedia('(pointer: coarse)').matches) {
+  let pointerFrame;
+  let pointerPosition = { x: 50, y: 20 };
+  let targetPosition = pointerPosition;
+
+  const updateCursorGlow = () => {
+    pointerFrame = undefined;
+    pointerPosition.x += (targetPosition.x - pointerPosition.x) * 0.12;
+    pointerPosition.y += (targetPosition.y - pointerPosition.y) * 0.12;
+    document.documentElement.style.setProperty('--cursor-x', `${pointerPosition.x}%`);
+    document.documentElement.style.setProperty('--cursor-y', `${pointerPosition.y}%`);
+
+    if (Math.abs(targetPosition.x - pointerPosition.x) > 0.05 || Math.abs(targetPosition.y - pointerPosition.y) > 0.05) {
+      pointerFrame = requestAnimationFrame(updateCursorGlow);
+    }
+  };
+
+  window.addEventListener('pointermove', event => {
+    targetPosition = {
+      x: (event.clientX / window.innerWidth) * 100,
+      y: (event.clientY / window.innerHeight) * 100
+    };
+    if (!pointerFrame) {
+      pointerFrame = requestAnimationFrame(updateCursorGlow);
+    }
+  }, { passive: true });
+}
 /**
  * =======================================
  * PROJECT DATA
