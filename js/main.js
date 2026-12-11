@@ -52,24 +52,24 @@ const projects = [
     imageUrl: "images/project-placeholder-1.jpg",
     stack: ["HTML", "CSS", "JavaScript"],
     problemSolution: "Problem: present work and contact details in one clear place. Solution: a fast, responsive portfolio with accessible navigation and theme persistence.",
-    liveUrl: "https://your-live-site.com", 
-    codeUrl: "https://github.com/your-username/your-repo-name" 
-  },
-  {
-    title: "E-commerce Website Concept",
-    description: "A concept design and front-end implementation for an e-commerce platform. Focused on a clean UI, responsive product grids, and a streamlined checkout process using modern CSS techniques.",
-    imageUrl: "./images/project-placeholder-2.jpg", 
-    stack: ["HTML", "CSS Grid", "JavaScript"],
-    problemSolution: "Problem: make product discovery feel simple on smaller screens. Solution: a responsive storefront concept built around clear product grids and focused checkout flows.",
     liveUrl: "#", 
-    codeUrl: "https://github.com/your-username/ecommerce-repo" 
+    codeUrl: "#" 
   },
   {
-    title: "Task Management App",
-    description: "A client-side task management application built with vanilla JavaScript. Allows users to add, edit, delete, and mark tasks as complete, with all data saved to localStorage.",
+    title: "Task-Pilot AI",
+    description: "TaskPilot AI is an elegant, full-stack, AI-powered scheduling and task management assistant. It automatically transforms a simple list of tasks, habits, and preferences into a fully structured daily schedule, and seamlessly synchronizes those events to your Google Calendar using real-time Firebase Authentication and OAuth.",
+    imageUrl: "./images/project-placeholder-2.jpg", 
+    stack: ["React", "TypeScript", "Express.js","Node.js","Gemini API"],
+    problemSolution: "",
+    liveUrl: "https://taskpilot-ai-745844332356.us-west1.run.app", 
+    codeUrl: "#" 
+  },
+  {
+    title: "Weather Dashboard",
+    description: "",
     imageUrl: "./images/project-placeholder-3.jpg", 
     stack: ["JavaScript", "LocalStorage", "HTML", "CSS"],
-    problemSolution: "Problem: keep everyday tasks organized without a complex setup. Solution: a browser-based task manager that saves tasks locally and supports completion tracking.",
+    problemSolution: "",
     liveUrl: "#",
     codeUrl: "https://github.com/your-username/task-app-repo" 
   }
